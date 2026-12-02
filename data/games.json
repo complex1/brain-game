@@ -480,6 +480,18 @@
       "path": "games/cryptogram/",
       "status": "live",
       "addedOn": "2026-11-25"
+    },
+    {
+      "id": "atomix",
+      "name": "Atomix",
+      "tag": "Spatial",
+      "description": "Slide atoms across the board and assemble the target molecule. Atoms keep sliding until something stops them.",
+      "tags": ["chemistry", "sliding", "planning", "molecules"],
+      "difficulty": "hard",
+      "durationMinutes": 10,
+      "path": "games/atomix/",
+      "status": "live",
+      "addedOn": "2026-12-02"
     }
   ]
 }

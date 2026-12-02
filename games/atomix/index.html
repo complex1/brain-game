@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atomix — Mental Game</title>
+    <meta
+      name="description"
+      content="Slide atoms around the board and assemble the molecule. Atoms keep sliding until they hit something."
+    />
+    <meta name="theme-color" content="#0a0c11" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mental Game" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script src="../../assets/js/pwa.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../../assets/js/game-settings.js" defer></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="container game">
+      <div class="game__bar">
+        <a class="btn btn--ghost" href="../../">← All games</a>
+        <div data-game-settings></div>
+      </div>
+
+      <header class="game__header">
+        <p class="label">// Spatial</p>
+        <h1>Atomix</h1>
+        <p class="game__lead">
+          Build the molecule from loose atoms. Pick an atom and send it in a direction: it slides until it hits a wall or
+          another atom. Join the atoms so every bond lines up exactly like the target. You can build it anywhere, but you
+          cannot rotate or flip it.
+        </p>
+      </header>
+
+      <dl class="hud">
+        <div><dt class="label">Level</dt><dd id="level">1</dd></div>
+        <div><dt class="label">Moves</dt><dd id="moves">0</dd></div>
+        <div><dt class="label">Par</dt><dd id="par">—</dd></div>
+        <div><dt class="label">Best</dt><dd id="best">—</dd></div>
+      </dl>
+
+      <section class="game__stage card">
+        <p class="status" id="status" role="status">Tap an atom, then an arrow.</p>
+
+        <div class="summary" id="summary" hidden>
+          <h2 id="summary-title">Molecule built</h2>
+          <p id="summary-text"></p>
+          <div class="summary__actions">
+            <button class="btn btn--primary" type="button" id="next-btn">Next level</button>
+            <button class="btn btn--ghost" type="button" id="again-btn">Play again</button>
+          </div>
+        </div>
+
+        <div class="target">
+          <p class="label">Build this</p>
+          <div class="mol" id="goal" role="img" aria-label="Target molecule"></div>
+          <p class="target__name"><strong id="mol-name"></strong> <span id="mol-formula"></span></p>
+        </div>
+
+        <div class="board" id="board" role="group" aria-label="Board. Select an atom, then slide it."></div>
+
+        <div class="game__actions">
+          <button class="btn btn--ghost" type="button" id="undo-btn" disabled>Undo</button>
+          <button class="btn btn--ghost" type="button" id="reset-btn">Reset level</button>
+        </div>
+        <p class="hint label">Tap an atom, then an arrow · or drag an atom · Arrow keys / WASD to slide · U to undo</p>
+
+        <details class="levels">
+          <summary>Levels</summary>
+          <div class="level-grid" id="level-grid"></div>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>
