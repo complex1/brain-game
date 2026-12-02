@@ -139,6 +139,7 @@
     status: document.getElementById("status"),
     board: document.getElementById("board"),
     grid: document.getElementById("grid"),
+    trail: document.getElementById("trail"),
     line: document.getElementById("line"),
     dot: document.getElementById("dot"),
     tools: document.getElementById("tools"),

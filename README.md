@@ -18,7 +18,8 @@ installation, build command, backend, account system, or tracking.
 - Chess, Othello, Checkers
 - Sudoku, Killer Sudoku, Queens, Zip, Futoshiki
 - Slitherlink, Nonogram, Kakuro, Hashi, Nurikabe, Star Battle, Akari, Masyu, Hitori
-- Guess the Pattern, Mastermind, Minesweeper, Tower of Hanoi
+- Guess the Pattern, Mastermind, Minesweeper, Tower of Hanoi, Color Sort, Lights Out, 2048
+- Trail Making, Digit Symbol
 
 Settings and personal-best times are saved in the browser with `localStorage`.
 Find the Word retrieves short nouns from

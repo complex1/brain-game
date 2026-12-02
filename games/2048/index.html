@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2048 — Mental Game</title>
+    <meta
+      name="description"
+      content="Slide numbered tiles together and build up to 2048. Plan a few moves ahead to keep your biggest tiles in a corner."
+    />
+    <meta name="theme-color" content="#0a0c11" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mental Game" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script src="../../assets/js/pwa.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../../assets/js/game-settings.js" defer></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="container game">
+      <div class="game__bar">
+        <a class="btn btn--ghost" href="../../">← All games</a>
+        <div data-game-settings></div>
+      </div>
+
+      <header class="game__header">
+        <p class="label">// Strategy</p>
+        <h1>2048</h1>
+        <p class="game__lead">
+          Slide every tile up, down, left or right. Equal tiles that meet merge into one, worth their sum. Keep building
+          toward 2048, and keep your biggest tile in a corner so it stays safe.
+        </p>
+      </header>
+
+      <dl class="hud">
+        <div><dt class="label">Score</dt><dd id="score">0</dd></div>
+        <div><dt class="label">Best</dt><dd id="best">0</dd></div>
+        <div><dt class="label">Top tile</dt><dd id="top">2</dd></div>
+        <div><dt class="label">Moves</dt><dd id="moves">0</dd></div>
+      </dl>
+
+      <section class="game__stage card">
+        <p class="status" id="status" role="status">Use the arrow keys, WASD, or swipe the board.</p>
+
+        <div class="summary" id="summary" hidden>
+          <h2 id="summary-title">Game over</h2>
+          <p id="summary-text"></p>
+          <div class="summary__actions">
+            <button class="btn btn--primary" type="button" id="again-btn">New game</button>
+          </div>
+        </div>
+
+        <div class="board" id="board" aria-label="2048 board"></div>
+
+        <div class="game__actions">
+          <button class="btn btn--ghost" type="button" id="undo-btn" disabled>Undo</button>
+          <button class="btn btn--primary" type="button" id="new-btn">New game</button>
+        </div>
+        <p class="hint label">Arrows or WASD to slide · U undo · N new game</p>
+      </section>
+    </main>
+  </body>
+</html>

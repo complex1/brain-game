@@ -546,6 +546,91 @@
       "thumbnail": "assets/thumbs/tower-of-hanoi.webp",
       "status": "live",
       "addedOn": "2026-12-02"
+    },
+    {
+      "id": "color-sort",
+      "name": "Color Sort",
+      "tag": "Logic",
+      "description": "Sort colored balls until every tube holds one color. Balls only land on the same color or in an empty tube, like Tower of Hanoi.",
+      "tags": ["planning", "colors", "sorting", "puzzle"],
+      "difficulty": "medium",
+      "durationMinutes": 5,
+      "path": "games/color-sort/",
+      "thumbnail": "assets/thumbs/color-sort.webp",
+      "status": "live",
+      "addedOn": "2026-12-02"
+    },
+    {
+          "id": "trail-making",
+          "name": "Trail Making",
+          "tag": "Focus",
+          "description": "Connect numbered circles in order as fast as you can. Version B alternates numbers and letters, which trains switching between two sequences.",
+          "tags": [
+                "attention",
+                "speed",
+                "switching",
+                "visual"
+          ],
+          "difficulty": "medium",
+          "durationMinutes": 3,
+          "path": "games/trail-making/",
+          "thumbnail": "assets/thumbs/trail-making.webp",
+          "status": "live",
+          "addedOn": "2026-12-02"
+    },
+    {
+          "id": "digit-symbol",
+          "name": "Digit Symbol",
+          "tag": "Focus",
+          "description": "Use the key to match each digit to its symbol, as quickly and accurately as you can before the clock runs out.",
+          "tags": [
+                "speed",
+                "symbols",
+                "attention",
+                "memory"
+          ],
+          "difficulty": "medium",
+          "durationMinutes": 2,
+          "path": "games/digit-symbol/",
+          "thumbnail": "assets/thumbs/digit-symbol.webp",
+          "status": "live",
+          "addedOn": "2026-12-02"
+    },
+    {
+          "id": "lights-out",
+          "name": "Lights Out",
+          "tag": "Logic",
+          "description": "Tap a light to flip it and its neighbours. Switch every light off in as few taps as you can.",
+          "tags": [
+                "logic",
+                "toggle",
+                "puzzle",
+                "grid"
+          ],
+          "difficulty": "medium",
+          "durationMinutes": 5,
+          "path": "games/lights-out/",
+          "thumbnail": "assets/thumbs/lights-out.webp",
+          "status": "live",
+          "addedOn": "2026-12-02"
+    },
+    {
+          "id": "2048",
+          "name": "2048",
+          "tag": "Strategy",
+          "description": "Slide numbered tiles together and merge equal tiles to reach 2048. Plan ahead and keep your biggest tile in a corner.",
+          "tags": [
+                "numbers",
+                "sliding",
+                "merge",
+                "planning"
+          ],
+          "difficulty": "medium",
+          "durationMinutes": 5,
+          "path": "games/2048/",
+          "thumbnail": "assets/thumbs/2048.webp",
+          "status": "live",
+          "addedOn": "2026-12-02"
     }
   ]
 }

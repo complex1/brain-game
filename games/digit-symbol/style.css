@@ -1,0 +1,134 @@
+.game__header { margin-block: var(--space-6) var(--space-5); }
+.game__header h1 { font-size: var(--text-2xl); margin-top: var(--space-2); }
+.game__lead { max-width: 62ch; margin-top: var(--space-3); color: var(--color-text-muted); }
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.hud div { min-width: 0; text-align: center; }
+.hud dd {
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.game__stage { align-items: center; gap: var(--space-4); text-align: center; }
+.status {
+  min-height: 1.5em;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+.status.is-ok { color: var(--color-success); }
+.status.is-bad { color: var(--color-danger); }
+
+/* The key: each digit above its symbol, nine columns. */
+.key {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-3);
+  list-style: none;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.key__item { display: grid; gap: var(--space-1); justify-items: center; min-width: 0; }
+.key__digit {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+.key__symbol { font-size: var(--text-lg); color: var(--color-accent); line-height: 1; }
+
+.prompt {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 7rem;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.prompt__digit {
+  font-family: var(--font-mono);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+/* The symbol pad: three by three, in a fixed order that does not match the key. */
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  width: min(100%, 22rem);
+}
+.sym {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--text-xl);
+  line-height: 1;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+.sym:hover:not(:disabled) { background: var(--color-surface-hover); border-color: var(--color-accent); }
+.sym:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.sym:disabled { cursor: default; opacity: 0.5; }
+.sym.is-right { background: color-mix(in srgb, var(--color-success) 22%, var(--color-surface-raised)); border-color: var(--color-success); }
+.sym.is-wrong { background: color-mix(in srgb, var(--color-danger) 22%, var(--color-surface-raised)); border-color: var(--color-danger); }
+
+.game__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); min-height: 2.5rem; }
+.hint { color: var(--color-text-subtle); max-width: 60ch; }
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+.summary h2 { font-size: var(--text-xl); }
+.summary p { max-width: 42ch; color: var(--color-text-muted); }
+.summary__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+
+@media (max-width: 560px) {
+  .game__stage { padding: var(--space-4); }
+  .hud { gap: var(--space-2); padding: var(--space-3); }
+  .hud dd { font-size: var(--text-lg); }
+  .key { gap: 2px; padding: var(--space-2); }
+  .key__digit { font-size: var(--text-xs); }
+  .key__symbol { font-size: var(--text-md); }
+  .hint { display: none; }
+}
+
+@media (hover: none) {
+  .hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sym { transition-duration: 0ms; }
+}

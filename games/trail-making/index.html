@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trail Making — Mental Game</title>
+    <meta
+      name="description"
+      content="Connect the circles in order as fast as you can. Part B alternates numbers and letters, 1-A-2-B, which trains attention and switching."
+    />
+    <meta name="theme-color" content="#0a0c11" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mental Game" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script src="../../assets/js/pwa.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../../assets/js/game-settings.js" defer></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="container game">
+      <div class="game__bar">
+        <a class="btn btn--ghost" href="../../">← All games</a>
+        <div data-game-settings></div>
+      </div>
+
+      <header class="game__header">
+        <p class="label">// Focus</p>
+        <h1>Trail Making</h1>
+        <p class="game__lead">
+          Connect the circles in order as fast as you can. Version A uses numbers only. Version B alternates numbers and
+          letters, 1 → A → 2 → B, which asks you to keep switching between two sequences. Wrong taps count as errors.
+        </p>
+      </header>
+
+      <dl class="hud">
+        <div><dt class="label">Next</dt><dd id="next">—</dd></div>
+        <div><dt class="label">Time</dt><dd id="time">0.0 s</dd></div>
+        <div><dt class="label">Errors</dt><dd id="errors">0</dd></div>
+        <div><dt class="label">Best</dt><dd id="best">—</dd></div>
+      </dl>
+
+      <section class="game__stage card">
+        <p class="status" id="status" role="status">Press Start, then tap the first circle.</p>
+
+        <div class="summary" id="summary" hidden>
+          <h2 id="summary-title">Trail complete</h2>
+          <p id="summary-text"></p>
+          <div class="summary__actions">
+            <button class="btn btn--primary" type="button" id="again-btn">New layout</button>
+          </div>
+        </div>
+
+        <div class="board" id="board">
+          <svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polyline id="line"></polyline>
+          </svg>
+        </div>
+
+        <div class="game__actions">
+          <button class="btn btn--primary" type="button" id="start-btn">Start</button>
+          <button class="btn btn--ghost" type="button" id="reset-btn">Restart</button>
+          <button class="btn btn--ghost" type="button" id="new-btn">New layout</button>
+        </div>
+        <p class="hint label">Score = time + 3 s per error · Lower is better</p>
+      </section>
+    </main>
+  </body>
+</html>

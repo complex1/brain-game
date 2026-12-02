@@ -67,6 +67,21 @@ const SETUP = {
       await page.waitForSelector(".is-go", { timeout: 9000 }).catch(() => {});
     },
   },
+  // Connect the first few circles so the trail is visible.
+  "trail-making": {
+    after: async (page) => {
+      for (let i = 0; i < 6; i++) await click(`.target[data-index="${i}"]`)(page);
+    },
+    afterDelay: 200,
+  },
+  // Make a few moves so the board has merged tiles.
+  2048: {
+    after: async (page) => {
+      const keys = ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowDown", "ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp"];
+      for (let i = 0; i < 24; i++) await page.keyboard.press(keys[i % keys.length]);
+    },
+    afterDelay: 200,
+  },
   // The word list comes from a web API; serve a fixed list so the shot is stable offline.
   "find-the-word": {
     before: async (page) => {

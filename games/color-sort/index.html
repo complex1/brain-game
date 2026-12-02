@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Color Sort — Mental Game</title>
+    <meta
+      name="description"
+      content="Sort the balls so every tube holds a single color. A ball can only go on the same color or into an empty tube, so every move needs planning."
+    />
+    <meta name="theme-color" content="#0a0c11" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mental Game" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script src="../../assets/js/pwa.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../../assets/js/game-settings.js" defer></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="container game">
+      <div class="game__bar">
+        <a class="btn btn--ghost" href="../../">← All games</a>
+        <div data-game-settings></div>
+      </div>
+
+      <header class="game__header">
+        <p class="label">// Logic</p>
+        <h1>Color Sort</h1>
+        <p class="game__lead">
+          Sort the balls until every tube holds just one color. Tap a tube to lift its top balls, then tap where they
+          should go. Like the Tower of Hanoi, there is one rule: balls can only land on the same color, or in an empty
+          tube. Plan ahead, and keep a spare tube free.
+        </p>
+      </header>
+
+      <dl class="hud">
+        <div><dt class="label">Colors</dt><dd id="colors">6</dd></div>
+        <div><dt class="label">Sorted</dt><dd id="sorted">0/6</dd></div>
+        <div><dt class="label">Moves</dt><dd id="moves">0</dd></div>
+        <div><dt class="label">Best</dt><dd id="best">—</dd></div>
+      </dl>
+
+      <section class="game__stage card">
+        <p class="status" id="status" role="status">Tap a tube to lift its top balls, then tap where they should go.</p>
+
+        <div class="summary" id="summary" hidden>
+          <h2 id="summary-title">All sorted</h2>
+          <p id="summary-text"></p>
+          <div class="summary__actions">
+            <button class="btn btn--primary" type="button" id="again-btn">New puzzle</button>
+          </div>
+        </div>
+
+        <div class="tubes" id="tubes" role="group" aria-label="Tubes"></div>
+
+        <div class="game__actions">
+          <button class="btn btn--ghost" type="button" id="undo-btn" disabled>Undo</button>
+          <button class="btn btn--ghost" type="button" id="hint-btn">Hint</button>
+          <button class="btn btn--ghost" type="button" id="reset-btn">Restart</button>
+          <button class="btn btn--ghost" type="button" id="new-btn">New puzzle</button>
+        </div>
+        <p class="hint label">
+          Tap tubes, or press 1–9 · 0 for tube 10 · U undo · H hint · Esc put back · Change colors, tube size and spare
+          tubes in settings
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
