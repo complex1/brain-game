@@ -40,6 +40,21 @@
     return node;
   }
 
+  // Preview picture shown at the top of the card (see scripts/generate-thumbnails.js).
+  function thumbnailFor(game) {
+    if (!game.thumbnail) return null;
+    const img = el("img", "card__thumb");
+    img.src = game.thumbnail;
+    img.alt = `${game.name} preview`;
+    img.width = 480;
+    img.height = 300;
+    img.loading = "lazy";
+    img.decoding = "async";
+    // A missing file should leave a clean card, not a broken-image icon.
+    img.addEventListener("error", () => img.remove(), { once: true });
+    return img;
+  }
+
   function renderCard(game) {
     const playable = game.status === "live";
 
@@ -77,7 +92,7 @@
     );
     if (!playable) footer.lastChild.setAttribute("aria-disabled", "true");
 
-    card.append(header, title, body, meta, footer);
+    card.append(...[thumbnailFor(game), header, title, body, meta, footer].filter(Boolean));
     item.append(card);
     return item;
   }

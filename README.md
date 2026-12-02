@@ -18,7 +18,7 @@ installation, build command, backend, account system, or tracking.
 - Chess, Othello, Checkers
 - Sudoku, Killer Sudoku, Queens, Zip, Futoshiki
 - Slitherlink, Nonogram, Kakuro, Hashi, Nurikabe, Star Battle, Akari, Masyu, Hitori
-- Guess the Pattern, Mastermind, Minesweeper
+- Guess the Pattern, Mastermind, Minesweeper, Tower of Hanoi
 
 Settings and personal-best times are saved in the browser with `localStorage`.
 Find the Word retrieves short nouns from
@@ -77,9 +77,11 @@ Android.
 ├── .github/workflows/pages.yml  # GitHub Pages deployment
 ├── assets/
 │   ├── css/                     # Shared tokens and components
-│   └── js/                      # Catalog and game settings
+│   ├── js/                      # Catalog and game settings
+│   └── thumbs/                  # Card thumbnails, one <game-id>.webp per game
 ├── data/games.json              # Catalog source of truth
 ├── docs/                        # Product and design documentation
+├── scripts/                     # Icon, level and thumbnail generators
 ├── games/
 │   ├── _template/               # Starting point for a new game
 │   └── <game-id>/               # Standalone game page, styles, and logic
@@ -100,7 +102,9 @@ All links and asset paths are relative, so the site works from the
 4. Mount game-specific options with `GameSettings.mount`. Settings are stored
    separately for each game.
 5. Add the game metadata to `data/games.json`.
-6. Set its `status` to `"live"` when it is ready. Other status values render a
+6. Generate its card thumbnail (see below) and set `thumbnail` to
+   `assets/thumbs/<game-id>.webp`.
+7. Set its `status` to `"live"` when it is ready. Other status values render a
    disabled catalog card.
 
 Example metadata:
@@ -115,13 +119,33 @@ Example metadata:
   "difficulty": "medium",
   "durationMinutes": 3,
   "path": "games/memory-grid/",
+  "thumbnail": "assets/thumbs/memory-grid.webp",
   "status": "live",
   "addedOn": "2026-10-19"
 }
 ```
 
 Required fields are `id`, `name`, `tag`, `description`, `tags`, `path`, and
-`status`. Optional fields are `difficulty`, `durationMinutes`, and `addedOn`.
+`status`. Optional fields are `difficulty`, `durationMinutes`, `thumbnail`, and
+`addedOn`.
+
+### Card thumbnails
+
+Each catalog card shows a screenshot of its game. They are rendered by
+`scripts/generate-thumbnails.js`, which opens every game in headless Chrome,
+presses Start, and saves the play area as a 480x300 WebP.
+
+```bash
+npm i --no-save puppeteer-core        # once
+python3 -m http.server 8765 &         # serve the project root
+node scripts/generate-thumbnails.js               # every game
+node scripts/generate-thumbnails.js chess sudoku  # only these ids
+```
+
+Set `CHROME_PATH` if Chrome is not in the default macOS location. If a game
+needs help to look good (for example clicking a cell first, or capturing only
+the board), add an entry to `SETUP` at the top of the script. Bump
+`CACHE_VERSION` in `sw.js` after changing thumbnails so installed copies refresh.
 
 ## Documentation
 

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tower of Hanoi — Mental Game</title>
+    <meta
+      name="description"
+      content="Move the whole stack of disks to the last peg, one disk at a time, never placing a larger disk on a smaller one."
+    />
+    <meta name="theme-color" content="#0a0c11" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mental Game" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script src="../../assets/js/pwa.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../../assets/js/game-settings.js" defer></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="container game">
+      <div class="game__bar">
+        <a class="btn btn--ghost" href="../../">← All games</a>
+        <div data-game-settings></div>
+      </div>
+
+      <header class="game__header">
+        <p class="label">// Logic</p>
+        <h1>Tower of Hanoi</h1>
+        <p class="game__lead">
+          Move the whole stack from the first peg to the last. Move one disk at a time, always the top one, and never
+          place a larger disk on a smaller one. A tower of N disks can be solved in 2<sup>N</sup> − 1 moves.
+        </p>
+      </header>
+
+      <dl class="hud">
+        <div><dt class="label">Disks</dt><dd id="disks">4</dd></div>
+        <div><dt class="label">Moves</dt><dd id="moves">0</dd></div>
+        <div><dt class="label">Optimal</dt><dd id="optimal">15</dd></div>
+        <div><dt class="label">Best</dt><dd id="best">—</dd></div>
+      </dl>
+
+      <section class="game__stage card">
+        <p class="status" id="status" role="status">Tap a peg to lift its top disk, then tap where it should go.</p>
+
+        <div class="summary" id="summary" hidden>
+          <h2 id="summary-title">Tower moved</h2>
+          <p id="summary-text"></p>
+          <div class="summary__actions">
+            <button class="btn btn--primary" type="button" id="again-btn">Play again</button>
+          </div>
+        </div>
+
+        <div class="towers" id="towers" role="group" aria-label="Three pegs">
+          <button class="peg" type="button" data-peg="0"></button>
+          <button class="peg" type="button" data-peg="1"></button>
+          <button class="peg" type="button" data-peg="2"></button>
+          <div class="disks" id="disks-layer" aria-hidden="true"></div>
+        </div>
+
+        <div class="game__actions">
+          <button class="btn btn--ghost" type="button" id="undo-btn" disabled>Undo</button>
+          <button class="btn btn--ghost" type="button" id="hint-btn">Hint</button>
+          <button class="btn btn--ghost" type="button" id="reset-btn">Restart</button>
+        </div>
+        <p class="hint label">Tap pegs, or press 1 · 2 · 3 · U undo · H hint · Change the number of disks in settings</p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -2,7 +2,7 @@
  * Mental Game service worker.
  *
  * - On install it caches the app shell, then every game listed in
- *   data/games.json (index.html, style.css, game.js), so the whole catalog
+ *   data/games.json (index.html, style.css, game.js, thumbnail), so the whole catalog
  *   works offline with no build step.
  * - Same-origin requests are network-first (fresh deploys show up straight
  *   away) with a short timeout, falling back to the cache when offline or slow.
@@ -13,7 +13,7 @@
  */
 "use strict";
 
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v2";
 const CACHE_NAME = "mental-game-" + CACHE_VERSION;
 const NETWORK_TIMEOUT_MS = 4000;
 
@@ -38,7 +38,7 @@ const SHELL = [
 async function precache() {
   const cache = await caches.open(CACHE_NAME);
   // The shell must succeed; a missing core file should fail the install.
-  await cache.addAll(SHELL);
+  await cache.addAll(SHELL.map((file) => new Request(file, { cache: "reload" })));
 
   // Games are best effort so one bad file never blocks installing the app.
   try {
@@ -48,10 +48,11 @@ async function precache() {
     for (const game of catalog.games || []) {
       if (!game.path) continue;
       files.push(game.path, game.path + "index.html", game.path + "style.css", game.path + "game.js");
+      if (game.thumbnail) files.push(game.thumbnail);
     }
     await Promise.all(
       files.map((file) =>
-        cache.add(file).catch(function () {
+        cache.add(new Request(file, { cache: "reload" })).catch(function () {
           /* ignore individual failures */
         })
       )
@@ -91,7 +92,9 @@ function networkFirst(request) {
       });
     }, NETWORK_TIMEOUT_MS);
 
-    fetch(request)
+    // no-cache = revalidate with the server, so a deploy is never hidden behind the
+    // browser's own HTTP cache (GitHub Pages allows 10 minutes of that).
+    fetch(request, { cache: "no-cache" })
       .then((response) => {
         clearTimeout(timer);
         if (response && response.ok) {

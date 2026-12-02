@@ -1,0 +1,160 @@
+.game__header { margin-block: var(--space-6) var(--space-5); }
+.game__header h1 { font-size: var(--text-2xl); margin-top: var(--space-2); }
+.game__lead { max-width: 62ch; margin-top: var(--space-3); color: var(--color-text-muted); }
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.hud div { min-width: 0; text-align: center; }
+.hud dd {
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.game__stage { align-items: center; gap: var(--space-4); text-align: center; }
+.status {
+  min-height: 1.5em;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+.status.is-ok { color: var(--color-success); }
+.status.is-bad { color: var(--color-danger); }
+
+/* Three pegs side by side; the disks live in one layer on top so they can slide. */
+.towers {
+  --dh: 1.6rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  width: min(100%, 36rem);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.peg {
+  position: relative;
+  height: calc((var(--n, 4) + 1.5) * var(--dh));
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: inherit;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+.peg::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(0.35 * var(--dh));
+  width: 0.5rem;
+  height: calc((var(--n, 4) + 1) * var(--dh));
+  transform: translateX(-50%);
+  background: var(--color-border-strong);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.peg::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 0;
+  height: calc(0.35 * var(--dh));
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+.peg.is-target::after { border-color: color-mix(in srgb, var(--color-success) 55%, var(--color-border-strong)); }
+.peg:hover:not(:disabled) { background: var(--color-surface-hover); }
+.peg:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.peg.is-selected { background: var(--color-accent-soft); border-color: var(--color-accent); }
+.peg.is-hint-from { border-color: var(--color-warning); background: color-mix(in srgb, var(--color-warning) 10%, transparent); }
+.peg.is-hint-to { border-color: var(--color-success); background: color-mix(in srgb, var(--color-success) 10%, transparent); }
+.peg:disabled { cursor: default; opacity: 1; }
+.peg.is-shake { animation: shake 280ms var(--ease-out); }
+
+.disks { position: absolute; inset: 0; pointer-events: none; }
+.disk {
+  --color: var(--color-accent);
+  position: absolute;
+  left: calc((var(--peg, 0) + 0.5) * 100% / 3);
+  bottom: calc(0.35 * var(--dh) + var(--h, 0) * var(--dh));
+  width: calc(100% / 3 * var(--w, 0.5));
+  height: calc(var(--dh) - 0.2rem);
+  margin-bottom: 0.1rem;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  background: var(--color);
+  border: 2px solid color-mix(in srgb, var(--color) 55%, var(--color-bg));
+  border-radius: var(--radius-sm);
+  color: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  transition: left 260ms cubic-bezier(0.3, 0.7, 0.3, 1), bottom 260ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.show-numbers .disk { color: var(--color-text-on-accent); }
+.disk.is-lifted { bottom: calc(0.35 * var(--dh) + var(--n, 4) * var(--dh)); }
+.disk[data-size="1"] { --color: var(--color-accent); }
+.disk[data-size="2"] { --color: var(--color-secondary); }
+.disk[data-size="3"] { --color: var(--color-success); }
+.disk[data-size="4"] { --color: var(--color-warning); }
+.disk[data-size="5"] { --color: var(--color-danger); }
+.disk[data-size="6"] { --color: color-mix(in srgb, var(--color-accent) 50%, var(--color-secondary)); }
+.disk[data-size="7"] { --color: color-mix(in srgb, var(--color-warning) 55%, var(--color-danger)); }
+.disk[data-size="8"] { --color: color-mix(in srgb, var(--color-success) 55%, var(--color-accent)); }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.game__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); min-height: 2.5rem; }
+.hint { color: var(--color-text-subtle); max-width: 60ch; }
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+.summary h2 { font-size: var(--text-xl); }
+.summary p { max-width: 42ch; color: var(--color-text-muted); }
+.summary__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+
+@media (max-width: 560px) {
+  .game__stage { padding: var(--space-4); }
+  .hud { gap: var(--space-2); padding: var(--space-3); }
+  .hud dd { font-size: var(--text-lg); }
+  .towers { --dh: 1.45rem; }
+  .hint { display: none; }
+}
+
+@media (hover: none) {
+  .hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disk { transition-duration: 0ms; }
+  .peg.is-shake { animation: none; }
+}

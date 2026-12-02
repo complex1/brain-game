@@ -10,6 +10,7 @@
       "difficulty": "medium",
       "durationMinutes": 3,
       "path": "games/memory-grid/",
+      "thumbnail": "assets/thumbs/memory-grid.webp",
       "status": "live",
       "addedOn": "2026-10-19"
     },
@@ -22,6 +23,7 @@
       "difficulty": "easy",
       "durationMinutes": 2,
       "path": "games/quick-math/",
+      "thumbnail": "assets/thumbs/quick-math.webp",
       "status": "live",
       "addedOn": "2026-10-19"
     },
@@ -34,6 +36,7 @@
       "difficulty": "medium",
       "durationMinutes": 2,
       "path": "games/color-clash/",
+      "thumbnail": "assets/thumbs/color-clash.webp",
       "status": "live",
       "addedOn": "2026-10-19"
     },
@@ -46,6 +49,7 @@
       "difficulty": "hard",
       "durationMinutes": 4,
       "path": "games/sequence-recall/",
+      "thumbnail": "assets/thumbs/sequence-recall.webp",
       "status": "live",
       "addedOn": "2026-10-19"
     },
@@ -58,6 +62,7 @@
       "difficulty": "medium",
       "durationMinutes": 2,
       "path": "games/quick-sum/",
+      "thumbnail": "assets/thumbs/quick-sum.webp",
       "status": "live",
       "addedOn": "2026-10-22"
     },
@@ -70,6 +75,7 @@
       "difficulty": "medium",
       "durationMinutes": 10,
       "path": "games/sudoku/",
+      "thumbnail": "assets/thumbs/sudoku.webp",
       "status": "live",
       "addedOn": "2026-10-22"
     },
@@ -82,6 +88,7 @@
       "difficulty": "medium",
       "durationMinutes": 8,
       "path": "games/queens/",
+      "thumbnail": "assets/thumbs/queens.webp",
       "status": "live",
       "addedOn": "2026-10-22"
     },
@@ -94,6 +101,7 @@
       "difficulty": "medium",
       "durationMinutes": 5,
       "path": "games/zip/",
+      "thumbnail": "assets/thumbs/zip.webp",
       "status": "live",
       "addedOn": "2026-10-22"
     },
@@ -106,6 +114,7 @@
       "difficulty": "medium",
       "durationMinutes": 2,
       "path": "games/find-the-number/",
+      "thumbnail": "assets/thumbs/find-the-number.webp",
       "status": "live",
       "addedOn": "2026-10-22"
     },
@@ -118,6 +127,7 @@
       "difficulty": "medium",
       "durationMinutes": 4,
       "path": "games/find-the-word/",
+      "thumbnail": "assets/thumbs/find-the-word.webp",
       "status": "live",
       "addedOn": "2026-10-22"
     },
@@ -130,6 +140,7 @@
       "difficulty": "hard",
       "durationMinutes": 10,
       "path": "games/slitherlink/",
+      "thumbnail": "assets/thumbs/slitherlink.webp",
       "status": "live",
       "addedOn": "2026-10-22"
     },
@@ -142,6 +153,7 @@
       "difficulty": "hard",
       "durationMinutes": 8,
       "path": "games/nonogram/",
+      "thumbnail": "assets/thumbs/nonogram.webp",
       "status": "live",
       "addedOn": "2026-10-22"
     },
@@ -154,6 +166,7 @@
       "difficulty": "hard",
       "durationMinutes": 10,
       "path": "games/kakuro/",
+      "thumbnail": "assets/thumbs/kakuro.webp",
       "status": "live",
       "addedOn": "2026-10-22"
     },
@@ -166,6 +179,7 @@
       "difficulty": "hard",
       "durationMinutes": 8,
       "path": "games/hashi/",
+      "thumbnail": "assets/thumbs/hashi.webp",
       "status": "live",
       "addedOn": "2026-10-22"
     },
@@ -178,6 +192,7 @@
       "difficulty": "hard",
       "durationMinutes": 8,
       "path": "games/nurikabe/",
+      "thumbnail": "assets/thumbs/nurikabe.webp",
       "status": "live",
       "addedOn": "2026-10-22"
     },
@@ -190,6 +205,7 @@
       "difficulty": "medium",
       "durationMinutes": 4,
       "path": "games/guess-the-pattern/",
+      "thumbnail": "assets/thumbs/guess-the-pattern.webp",
       "status": "live",
       "addedOn": "2026-11-02"
     },
@@ -202,6 +218,7 @@
       "difficulty": "easy",
       "durationMinutes": 1,
       "path": "games/odd-one-out/",
+      "thumbnail": "assets/thumbs/odd-one-out.webp",
       "status": "live",
       "addedOn": "2026-11-02"
     },
@@ -214,6 +231,7 @@
       "difficulty": "easy",
       "durationMinutes": 1,
       "path": "games/anagram-sprint/",
+      "thumbnail": "assets/thumbs/anagram-sprint.webp",
       "status": "live",
       "addedOn": "2026-11-02"
     },
@@ -226,6 +244,7 @@
       "difficulty": "easy",
       "durationMinutes": 3,
       "path": "games/concentration/",
+      "thumbnail": "assets/thumbs/concentration.webp",
       "status": "live",
       "addedOn": "2026-11-02"
     },
@@ -238,6 +257,7 @@
       "difficulty": "easy",
       "durationMinutes": 1,
       "path": "games/reaction-tap/",
+      "thumbnail": "assets/thumbs/reaction-tap.webp",
       "status": "live",
       "addedOn": "2026-11-02"
     },
@@ -250,6 +270,7 @@
       "difficulty": "medium",
       "durationMinutes": 3,
       "path": "games/reverse-digits/",
+      "thumbnail": "assets/thumbs/reverse-digits.webp",
       "status": "live",
       "addedOn": "2026-11-02"
     },
@@ -262,6 +283,7 @@
       "difficulty": "medium",
       "durationMinutes": 1,
       "path": "games/missing-operator/",
+      "thumbnail": "assets/thumbs/missing-operator.webp",
       "status": "live",
       "addedOn": "2026-11-02"
     },
@@ -274,6 +296,7 @@
       "difficulty": "medium",
       "durationMinutes": 4,
       "path": "games/word-ladder/",
+      "thumbnail": "assets/thumbs/word-ladder.webp",
       "status": "live",
       "addedOn": "2026-11-02"
     },
@@ -286,6 +309,7 @@
       "difficulty": "medium",
       "durationMinutes": 2,
       "path": "games/mirror-match/",
+      "thumbnail": "assets/thumbs/mirror-match.webp",
       "status": "live",
       "addedOn": "2026-11-02"
     },
@@ -298,6 +322,7 @@
       "difficulty": "hard",
       "durationMinutes": 15,
       "path": "games/chess/",
+      "thumbnail": "assets/thumbs/chess.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -310,6 +335,7 @@
       "difficulty": "hard",
       "durationMinutes": 10,
       "path": "games/star-battle/",
+      "thumbnail": "assets/thumbs/star-battle.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -322,6 +348,7 @@
       "difficulty": "hard",
       "durationMinutes": 8,
       "path": "games/akari/",
+      "thumbnail": "assets/thumbs/akari.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -334,6 +361,7 @@
       "difficulty": "hard",
       "durationMinutes": 8,
       "path": "games/masyu/",
+      "thumbnail": "assets/thumbs/masyu.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -346,6 +374,7 @@
       "difficulty": "hard",
       "durationMinutes": 6,
       "path": "games/hitori/",
+      "thumbnail": "assets/thumbs/hitori.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -358,6 +387,7 @@
       "difficulty": "hard",
       "durationMinutes": 8,
       "path": "games/futoshiki/",
+      "thumbnail": "assets/thumbs/futoshiki.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -370,6 +400,7 @@
       "difficulty": "hard",
       "durationMinutes": 15,
       "path": "games/killer-sudoku/",
+      "thumbnail": "assets/thumbs/killer-sudoku.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -382,6 +413,7 @@
       "difficulty": "hard",
       "durationMinutes": 6,
       "path": "games/mastermind/",
+      "thumbnail": "assets/thumbs/mastermind.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -394,6 +426,7 @@
       "difficulty": "hard",
       "durationMinutes": 6,
       "path": "games/minesweeper/",
+      "thumbnail": "assets/thumbs/minesweeper.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -406,6 +439,7 @@
       "difficulty": "hard",
       "durationMinutes": 6,
       "path": "games/rush-hour/",
+      "thumbnail": "assets/thumbs/rush-hour.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -418,6 +452,7 @@
       "difficulty": "hard",
       "durationMinutes": 8,
       "path": "games/sokoban/",
+      "thumbnail": "assets/thumbs/sokoban.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -430,6 +465,7 @@
       "difficulty": "hard",
       "durationMinutes": 10,
       "path": "games/othello/",
+      "thumbnail": "assets/thumbs/othello.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -442,6 +478,7 @@
       "difficulty": "hard",
       "durationMinutes": 12,
       "path": "games/checkers/",
+      "thumbnail": "assets/thumbs/checkers.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -454,6 +491,7 @@
       "difficulty": "hard",
       "durationMinutes": 4,
       "path": "games/corsi-blocks/",
+      "thumbnail": "assets/thumbs/corsi-blocks.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -466,6 +504,7 @@
       "difficulty": "hard",
       "durationMinutes": 5,
       "path": "games/dual-n-back/",
+      "thumbnail": "assets/thumbs/dual-n-back.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -478,6 +517,7 @@
       "difficulty": "hard",
       "durationMinutes": 6,
       "path": "games/cryptogram/",
+      "thumbnail": "assets/thumbs/cryptogram.webp",
       "status": "live",
       "addedOn": "2026-11-25"
     },
@@ -490,6 +530,20 @@
       "difficulty": "hard",
       "durationMinutes": 10,
       "path": "games/atomix/",
+      "thumbnail": "assets/thumbs/atomix.webp",
+      "status": "live",
+      "addedOn": "2026-12-02"
+    },
+    {
+      "id": "tower-of-hanoi",
+      "name": "Tower of Hanoi",
+      "tag": "Logic",
+      "description": "Move a stack of disks to the last peg, one at a time, never putting a larger disk on a smaller one.",
+      "tags": ["planning", "recursion", "puzzle", "classic"],
+      "difficulty": "medium",
+      "durationMinutes": 5,
+      "path": "games/tower-of-hanoi/",
+      "thumbnail": "assets/thumbs/tower-of-hanoi.webp",
       "status": "live",
       "addedOn": "2026-12-02"
     }
