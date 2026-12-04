@@ -82,6 +82,49 @@ const SETUP = {
     },
     afterDelay: 200,
   },
+  calcudoku: { target: "#board", delay: 600 },
+  // Draw two paths with the hint so the wires show.
+  numberlink: {
+    target: "#board",
+    delay: 600,
+    after: async (page) => {
+      await click("#hint-btn")(page);
+      await click("#hint-btn")(page);
+      await click("#hint-btn")(page);
+    },
+    afterDelay: 200,
+  },
+  // Show the clues' grid with a few marks in it.
+  "logic-grid": {
+    target: "#grid-wrap",
+    delay: 600,
+    after: async (page) => {
+      for (const [r, c] of [[0, 1], [0, 1], [1, 0], [2, 2], [3, 3], [4, 5], [5, 6], [5, 6]]) {
+        await click(`.mark[data-r="${r}"][data-c="${c}"]`)(page);
+      }
+    },
+    afterDelay: 200,
+  },
+  // Play a few moves so stones are on the board.
+  go: {
+    target: "#board",
+    delay: 400,
+    after: async (page) => {
+      const spots = [[4, 4], [2, 6], [6, 2], [2, 2]];
+      for (const [c, r] of spots) {
+        const box = await page.$eval("#board", (el) => {
+          const b = el.getBoundingClientRect();
+          return { x: b.x, y: b.y, w: b.width };
+        });
+        const n = 9;
+        await page.mouse.click(box.x + ((c + 1) / (n + 1)) * box.w, box.y + ((r + 1) / (n + 1)) * box.w);
+        await page
+          .waitForFunction(() => /Your move/.test(document.getElementById("status").textContent), { timeout: 10000 })
+          .catch(() => {});
+      }
+    },
+    afterDelay: 300,
+  },
   // The word list comes from a web API; serve a fixed list so the shot is stable offline.
   "find-the-word": {
     before: async (page) => {
@@ -105,7 +148,7 @@ async function waitForBuild(page) {
   while (Date.now() < deadline) {
     const building = await page.evaluate(() => {
       const status = document.getElementById("status");
-      return !!status && /building|loading|generating/i.test(status.textContent);
+      return !!status && /building|loading|generating|writing/i.test(status.textContent);
     });
     if (!building) return;
     await sleep(150);

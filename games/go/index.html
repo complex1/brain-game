@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Go — Mental Game</title>
+    <meta
+      name="description"
+      content="Play Go on a small board against the computer. Surround more of the board than your opponent."
+    />
+    <meta name="theme-color" content="#0a0c11" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mental Game" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script src="../../assets/js/pwa.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../../assets/js/game-settings.js" defer></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="container game">
+      <div class="game__bar">
+        <a class="btn btn--ghost" href="../../">← All games</a>
+        <div data-game-settings></div>
+      </div>
+
+      <header class="game__header">
+        <p class="label">// Strategy</p>
+        <h1>Go</h1>
+        <p class="game__lead">
+          Take turns placing stones on the points where lines cross. A stone or group with no empty neighbouring point
+          is captured. You may not recreate an earlier board position. When both players pass, each side scores its
+          stones plus the empty points only it surrounds. White receives komi, extra points to balance Black moving first.
+        </p>
+      </header>
+
+      <dl class="hud">
+        <div><dt class="label">Turn</dt><dd id="turn">—</dd></div>
+        <div><dt class="label">Captured</dt><dd id="captured">0 · 0</dd></div>
+        <div><dt class="label">Best win</dt><dd id="best">—</dd></div>
+      </dl>
+
+      <section class="game__stage card" id="stage">
+        <p class="status" id="status" role="status">Press Start to play. Click a point to place a stone.</p>
+
+        <div class="summary" id="summary" hidden>
+          <h2 id="summary-title">Game over</h2>
+          <p id="summary-text"></p>
+          <button class="btn btn--primary" type="button" id="again-btn">Play again</button>
+        </div>
+
+        <div class="board" id="board" aria-label="Go board"></div>
+
+        <div class="tools" id="tools" hidden>
+          <button class="btn btn--ghost" type="button" id="pass-btn">Pass</button>
+          <button class="btn btn--ghost" type="button" id="undo-btn" disabled>Undo</button>
+          <button class="btn btn--ghost" type="button" id="resign-btn">Resign</button>
+        </div>
+
+        <div class="tools" id="score-tools" hidden>
+          <button class="btn btn--primary" type="button" id="accept-btn">Accept score</button>
+          <button class="btn btn--ghost" type="button" id="resume-btn">Keep playing</button>
+        </div>
+
+        <div class="game__actions">
+          <button class="btn btn--primary" type="button" id="start-btn">Start</button>
+        </div>
+        <p class="hint label" id="score-line"></p>
+      </section>
+    </main>
+  </body>
+</html>

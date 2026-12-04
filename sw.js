@@ -13,7 +13,7 @@
  */
 "use strict";
 
-const CACHE_VERSION = "v3";
+const CACHE_VERSION = "v4";
 const CACHE_NAME = "mental-game-" + CACHE_VERSION;
 const NETWORK_TIMEOUT_MS = 4000;
 

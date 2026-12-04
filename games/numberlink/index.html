@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Numberlink — Mental Game</title>
+    <meta
+      name="description"
+      content="Join each pair of matching numbers with a path. Paths cannot cross, and together they must fill every square."
+    />
+    <meta name="theme-color" content="#0a0c11" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mental Game" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script src="../../assets/js/pwa.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../../assets/js/game-settings.js" defer></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="container game">
+      <div class="game__bar">
+        <a class="btn btn--ghost" href="../../">← All games</a>
+        <div data-game-settings></div>
+      </div>
+
+      <header class="game__header">
+        <p class="label">// Spatial logic</p>
+        <h1>Numberlink</h1>
+        <p class="game__lead">
+          Join each pair of matching numbers with a path. Paths move up, down, left or right, never cross or share a square,
+          and together they must fill the whole grid. Drag from a number to draw. Every puzzle has exactly one solution.
+        </p>
+      </header>
+
+      <dl class="hud">
+        <div><dt class="label">Linked</dt><dd id="linked">0</dd></div>
+        <div><dt class="label">Time</dt><dd id="time">0:00</dd></div>
+        <div><dt class="label">Best</dt><dd id="best">—</dd></div>
+      </dl>
+
+      <section class="game__stage card" id="stage">
+        <p class="status" id="status" role="status">Press Start. Link every pair and fill every square.</p>
+
+        <div class="summary" id="summary" hidden>
+          <h2 id="summary-title">Solved</h2>
+          <p id="summary-text"></p>
+          <button class="btn btn--primary" type="button" id="again-btn">Play again</button>
+        </div>
+
+        <div class="board" id="board" aria-label="Numberlink board" tabindex="0"></div>
+
+        <div class="tools" id="tools" hidden>
+          <button class="btn btn--ghost" type="button" id="reset-btn">Clear paths</button>
+          <button class="btn btn--ghost" type="button" id="hint-btn">Hint</button>
+        </div>
+
+        <div class="game__actions">
+          <button class="btn btn--primary" type="button" id="start-btn">Start</button>
+        </div>
+        <p class="hint label">Drag to draw · Arrows move · Space starts or stops a path</p>
+      </section>
+    </main>
+  </body>
+</html>

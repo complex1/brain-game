@@ -20,6 +20,7 @@ installation, build command, backend, account system, or tracking.
 - Slitherlink, Nonogram, Kakuro, Hashi, Nurikabe, Star Battle, Akari, Masyu, Hitori
 - Guess the Pattern, Mastermind, Minesweeper, Tower of Hanoi, Color Sort, Lights Out, 2048
 - Trail Making, Digit Symbol
+- Calcudoku, Numberlink, Logic Grid, Go
 
 Settings and personal-best times are saved in the browser with `localStorage`.
 Find the Word retrieves short nouns from
