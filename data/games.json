@@ -663,6 +663,75 @@
       "thumbnail": "assets/thumbs/go.webp",
       "status": "live",
       "addedOn": "2026-12-02"
+    },
+    {
+      "id": "ricochet-robots",
+      "name": "Ricochet Robots",
+      "tag": "Logic",
+      "description": "Slide robots across a grid until the matching robot reaches its target. Twenty stages add robots, bigger boards and longer solutions.",
+      "tags": ["logic", "planning", "spatial", "stages"],
+      "difficulty": "hard",
+      "durationMinutes": 20,
+      "path": "games/ricochet-robots/",
+      "thumbnail": "assets/thumbs/ricochet-robots.webp",
+      "data": "stages.json",
+      "status": "live",
+      "addedOn": "2026-12-06"
+    },
+    {
+      "id": "pipe-flow",
+      "name": "Pipe Flow",
+      "tag": "Logic",
+      "description": "Turn the pipes until water from the left reaches every drain. Twenty stages add bigger grids, more drains, decoy pipes and fixed pipes.",
+      "tags": ["logic", "spatial", "planning", "stages"],
+      "difficulty": "medium",
+      "durationMinutes": 15,
+      "path": "games/pipe-flow/",
+      "thumbnail": "assets/thumbs/pipe-flow.webp",
+      "data": "stages.json",
+      "status": "live",
+      "addedOn": "2026-12-06"
+    },
+    {
+      "id": "conveyor-logic",
+      "name": "Conveyor Logic",
+      "tag": "Logic",
+      "description": "Route coloured parts through a tree of switches so each colour lands in its target bin. Twenty stages add colours, bins and locked switches.",
+      "tags": ["logic", "planning", "routing", "stages"],
+      "difficulty": "medium",
+      "durationMinutes": 15,
+      "path": "games/conveyor-logic/",
+      "thumbnail": "assets/thumbs/conveyor-logic.webp",
+      "data": "stages.json",
+      "status": "live",
+      "addedOn": "2026-12-06"
+    },
+    {
+      "id": "rule-shift",
+      "name": "Rule Shift",
+      "tag": "Focus",
+      "description": "Sort each card by a hidden rule. The rule changes without warning, so learn it from feedback and switch as soon as the streak breaks.",
+      "tags": ["focus", "flexibility", "set shifting", "attention"],
+      "difficulty": "medium",
+      "durationMinutes": 5,
+      "path": "games/rule-shift/",
+      "thumbnail": "assets/thumbs/rule-shift.webp",
+      "status": "live",
+      "addedOn": "2026-12-06"
+    },
+    {
+      "id": "tsumego",
+      "name": "Tsumego",
+      "tag": "Strategy",
+      "description": "Life-and-death Go problems. Capture the ringed white stones in as few moves as you can, against a defender who extends whenever it can. Twenty stages.",
+      "tags": ["strategy", "go", "tactics", "capture"],
+      "difficulty": "hard",
+      "durationMinutes": 15,
+      "path": "games/tsumego/",
+      "thumbnail": "assets/thumbs/tsumego.webp",
+      "data": "stages.json",
+      "status": "live",
+      "addedOn": "2026-12-06"
     }
   ]
 }

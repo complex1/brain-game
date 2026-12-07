@@ -13,7 +13,7 @@
  */
 "use strict";
 
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v6";
 const CACHE_NAME = "mental-game-" + CACHE_VERSION;
 const NETWORK_TIMEOUT_MS = 4000;
 
@@ -28,6 +28,7 @@ const SHELL = [
   "assets/css/home.css",
   "assets/js/catalog.js",
   "assets/js/game-settings.js",
+  "assets/js/stage-map.js",
   "assets/js/pwa.js",
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png",
@@ -49,6 +50,7 @@ async function precache() {
       if (!game.path) continue;
       files.push(game.path, game.path + "index.html", game.path + "style.css", game.path + "game.js");
       if (game.thumbnail) files.push(game.thumbnail);
+      if (game.data) files.push(game.path + game.data);
     }
     await Promise.all(
       files.map((file) =>

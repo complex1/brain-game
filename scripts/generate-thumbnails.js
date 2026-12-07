@@ -83,6 +83,12 @@ const SETUP = {
     afterDelay: 200,
   },
   calcudoku: { target: "#board", delay: 600 },
+  // Opens the first stage so the board is on screen rather than the stage menu.
+  "ricochet-robots": { target: "#board", delay: 1000, after: click(".stage-map__item", 0) },
+  "pipe-flow": { target: "#board", delay: 1000, after: click(".stage-map__item", 0) },
+  "conveyor-logic": { target: "#board", delay: 1000, after: click(".stage-map__item", 0) },
+  "rule-shift": { target: "#play", delay: 800, after: click(".stage-map__item", 0) },
+  tsumego: { target: "#board", delay: 1000, after: click(".stage-map__item", 0) },
   // Draw two paths with the hint so the wires show.
   numberlink: {
     target: "#board",

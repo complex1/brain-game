@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conveyor Logic — Mental Game</title>
+    <meta
+      name="description"
+      content="Route coloured parts through a tree of diverters so each colour lands in its target bin. Twenty stages add colours, bins and locked switches."
+    />
+    <meta name="theme-color" content="#0a0c11" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mental Game" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script src="../../assets/js/pwa.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../../assets/js/game-settings.js" defer></script>
+    <script src="../../assets/js/stage-map.js" defer></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="container game">
+      <div class="game__bar">
+        <a class="btn btn--ghost" href="../../">← All games</a>
+        <div data-game-settings></div>
+      </div>
+
+      <header class="game__header">
+        <p class="label">// Spatial logic</p>
+        <h1>Conveyor Logic</h1>
+        <p class="game__lead">
+          Parts of each colour drop in from the top. At every junction, a switch sends that colour left (L) or right (R).
+          Set the switches so each colour lands in the bin shown for it. Locked junctions never change.
+        </p>
+      </header>
+
+      <dl class="hud">
+        <div><dt class="label">Stage</dt><dd id="stage-label">—</dd></div>
+        <div><dt class="label">Flips</dt><dd id="flips">0</dd></div>
+        <div><dt class="label">Par</dt><dd id="par">—</dd></div>
+      </dl>
+
+      <section class="game__stage card" id="stage">
+        <p class="status" id="status" role="status">Loading stages…</p>
+
+        <div class="map-panel" id="map-panel" hidden>
+          <h2 class="map-panel__title">Choose a stage</h2>
+          <div class="stage-map" id="stage-map"></div>
+        </div>
+
+        <div class="summary" id="summary" hidden>
+          <h2 id="summary-title">Stage complete</h2>
+          <p class="summary__stars" id="summary-stars" aria-hidden="true"></p>
+          <p id="summary-text"></p>
+          <div class="summary__actions">
+            <button class="btn btn--primary" type="button" id="next-btn" hidden>Next stage</button>
+            <button class="btn btn--ghost" type="button" id="replay-btn">Replay</button>
+            <button class="btn btn--ghost" type="button" id="menu-btn">Stages</button>
+          </div>
+        </div>
+
+        <div class="play" id="play" hidden>
+          <div class="targets" id="targets" aria-label="Targets"></div>
+          <div class="board" id="board" aria-label="Conveyor diverters"></div>
+
+          <div class="tools">
+            <button class="btn btn--ghost" type="button" id="undo-btn" disabled>Undo</button>
+            <button class="btn btn--ghost" type="button" id="reset-btn">Reset</button>
+            <button class="btn btn--ghost" type="button" id="stages-btn">Stages</button>
+          </div>
+        </div>
+        <p class="hint label">Click a switch to flip it · Arrows move · Enter flips · U undo · R reset</p>
+      </section>
+    </main>
+  </body>
+</html>

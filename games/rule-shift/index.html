@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rule Shift — Mental Game</title>
+    <meta
+      name="description"
+      content="Sort cards onto four key cards by a rule you have to work out from the feedback. The rule changes without warning."
+    />
+    <meta name="theme-color" content="#0a0c11" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mental Game" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script src="../../assets/js/pwa.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../../assets/js/game-settings.js" defer></script>
+    <script src="../../assets/js/stage-map.js" defer></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="container game">
+      <div class="game__bar">
+        <a class="btn btn--ghost" href="../../">← All games</a>
+        <div data-game-settings></div>
+      </div>
+
+      <header class="game__header">
+        <p class="label">// Spatial logic</p>
+        <h1>Rule Shift</h1>
+        <p class="game__lead">
+          Match each card to one of the four key cards. You are not told the rule, only whether each match was right.
+          Once you get enough right in a row, the rule changes without warning. Finish the set of categories with as
+          few errors as you can. Twenty stages, each one harder than the last.
+        </p>
+      </header>
+
+      <dl class="hud">
+        <div><dt class="label">Stage</dt><dd id="stage-label">—</dd></div>
+        <div><dt class="label">Categories</dt><dd id="categories">0</dd></div>
+        <div><dt class="label">Errors</dt><dd id="errors">0</dd></div>
+      </dl>
+
+      <section class="game__stage card" id="stage">
+        <p class="status" id="status" role="status">Loading stages…</p>
+
+        <div class="map-panel" id="map-panel" hidden>
+          <h2 class="map-panel__title">Choose a stage</h2>
+          <div class="stage-map" id="stage-map"></div>
+        </div>
+
+        <div class="summary" id="summary" hidden>
+          <h2 id="summary-title">Stage complete</h2>
+          <p class="summary__stars" id="summary-stars" aria-hidden="true"></p>
+          <p id="summary-text"></p>
+          <div class="summary__actions">
+            <button class="btn btn--primary" type="button" id="next-btn" hidden>Next stage</button>
+            <button class="btn btn--ghost" type="button" id="replay-btn">Replay</button>
+            <button class="btn btn--ghost" type="button" id="menu-btn">Stages</button>
+          </div>
+        </div>
+
+        <div class="play" id="play" hidden>
+          <div class="stimulus" id="stimulus" role="img" aria-label="Card"></div>
+          <p class="streak label">Streak <span id="streak">0/10</span></p>
+
+          <div class="keys" id="keys" role="group" aria-label="Key cards"></div>
+
+          <div class="tools">
+            <button class="btn btn--ghost" type="button" id="stages-btn">Stages</button>
+          </div>
+        </div>
+        <p class="hint label">Click a key or press 1–4 · The rule changes without warning</p>
+      </section>
+    </main>
+  </body>
+</html>

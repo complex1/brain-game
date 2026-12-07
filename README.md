@@ -21,6 +21,7 @@ installation, build command, backend, account system, or tracking.
 - Guess the Pattern, Mastermind, Minesweeper, Tower of Hanoi, Color Sort, Lights Out, 2048
 - Trail Making, Digit Symbol
 - Calcudoku, Numberlink, Logic Grid, Go
+- Ricochet Robots, Pipe Flow, Conveyor Logic, Rule Shift, Tsumego (20 stages each; stage data lives in each game's `stages.json`, built by `scripts/generate-*-stages.js`)
 
 Settings and personal-best times are saved in the browser with `localStorage`.
 Find the Word retrieves short nouns from
